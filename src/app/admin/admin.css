@@ -1,0 +1,14 @@
+.card {
+    width: 70%;
+    margin: auto;
+    margin-top: 5vh;
+}
+.card-header {
+    background-color: #343a40;
+    color: white;
+    font-size: 1.8rem;
+}
+.card button {
+    width: 10rem;
+    font-size: 1rem;
+}
