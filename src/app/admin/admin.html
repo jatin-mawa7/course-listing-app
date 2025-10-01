@@ -1,20 +1,63 @@
 <div class="card">
-  <div class="card-header">
-    ADD COURSE
-  </div>
+  <div class="card-header">ADD COURSE</div>
   <form #courseForm="ngForm" (ngSubmit)="onSubmit(courseForm)">
-  <div class="card-body">
-     <div class="mb-3">
-  <label for="exampleFormControlInput1" class="form-label">Title</label>
-  <input type="email" class="form-control" placeholder="Enter the title" id="title" name="title">
-</div>
-<div class="mb-3">
-  <label for="exampleFormControlTextarea1" class="form-label">Description</label>
-  <textarea class="form-control" rows="3" placeholder="Enter description of the course"></textarea>
-</div>
-</div> 
-<div class="m-3" align="center">
-    <button type="button" class="btn btn-primary btn-lg">Add Course</button>
-</div>
-</form>
+    <div class="card-body">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter the title"
+          id="title"
+          name="title"
+          #title="ngModel"
+          [(ngModel)]="model.title"
+          required
+        />
+        <!-- <div *ngIf="title.invalid && title.touched">
+          <small *ngIf="title.errors?.['required']" style="color: red;">Title is required.</small>
+        </div> -->
+        @if (title.invalid && title.touched) {
+          <div class="text-danger">
+            Title is required.
+          </div>
+        }
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          placeholder="Enter description of the course"
+          id="description"
+          name="description"
+          #description="ngModel"
+          [(ngModel)]="model.description"
+          required
+        ></textarea>
+        @if (description.invalid && description.touched) {
+          <div class="text-danger">
+            Description is required.
+          </div>
+        }
+      </div>
+      <div>
+        <label for="image">Choose Image:</label><br>
+        <input type="file" id="image" name="image" accept="image/*" (change)="OnFileSelected($event)" ngModel required  #image="ngModel"/>
+        @if(cover){
+          <div class="imageDiv" align="right">
+          <img [src]="cover" alt="Cover Image" width="200" height="100"/>
+          </div>
+        }
+        @if (image.invalid && image.touched) {
+          <div class="text-danger">
+            Image is required.
+          </div>
+        }
+      </div>
+    </div>
+    <div class="m-3" align="center">
+      <button type="submit" class="btn btn-primary btn-lg">Add Course</button>
+    </div>
+  </form>
 </div>
